@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="178 173 70 60" width="70" height="60" role="img" aria-labelledby="title desc">
+  <title id="title">Seven-square gear</title>
+  <desc id="desc">
+    7 gold squares and 7 purple squares, each touching corner-to-corner and rotating anti-clockwise like a gear.
+  </desc>
+
+  <defs>
+    <!-- Base square: no internal rotation (α = 0), side = 10 -->
+    <rect id="sq" x="-5" y="-5" width="10" height="10" fill="#a020f0" />
+    <!-- Gold square -->
+    <rect id="sq-gold" x="-5" y="-5" width="10" height="10" fill="#ffd700" />
+
+    <!-- sgear-style gold blurs: small and large -->
+    <filter id="goldSmallSgear" filterUnits="userSpaceOnUse" x="-1000" y="-1000" width="3000" height="3000" style="color-interpolation-filters:sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.1719" result="bSmall" />
+      <feFlood flood-color="#ffd700" flood-opacity="1" result="cSmall" />
+      <feComposite in="cSmall" in2="bSmall" operator="in" result="hSmall" />
+      <feMerge>
+        <feMergeNode in="hSmall" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="goldLargeSgear" filterUnits="userSpaceOnUse" x="-1000" y="-1000" width="3000" height="3000" style="color-interpolation-filters:sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.3275" result="bLarge" />
+      <feFlood flood-color="#ffd700" flood-opacity="1" result="cLarge" />
+      <feComposite in="cLarge" in2="bLarge" operator="in" result="hLarge" />
+      <feMerge>
+        <feMergeNode in="hLarge" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Subtle purple blur (sXTI-like) -->
+    <filter id="purpleGlow" filterUnits="userSpaceOnUse" x="-1000" y="-1000" width="3000" height="3000" style="color-interpolation-filters:sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="0.557" result="pBlur" />
+      <feFlood flood-color="#a020f0" flood-opacity="1" result="pColor" />
+      <feComposite in="pColor" in2="pBlur" operator="in" result="pHalo" />
+      <feMerge>
+        <feMergeNode in="pHalo" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Gold 7-square ring: shifted 1 square width left, two stacked passes for sgear glow -->
+  <g transform="translate(-10,0)">
+  <g id="gold-geometry">
+    <g transform="translate(215.19,202.91)">
+      <animateTransform attributeName="transform" attributeType="XML" type="rotate"
+        from="0 0 0" to="-360 0 0" dur="21s" repeatCount="indefinite" additive="sum" />
+      <g transform="rotate(240)">
+        <use href="#sq-gold" transform="translate(0,-16.291)" />
+        <use href="#sq-gold" transform="rotate(51.4286) translate(0,-16.291)" />
+        <use href="#sq-gold" transform="rotate(102.8571) translate(0,-16.291)" />
+        <use href="#sq-gold" transform="rotate(154.2857) translate(0,-16.291)" />
+        <use href="#sq-gold" transform="rotate(205.7143) translate(0,-16.291)" />
+        <use href="#sq-gold" transform="rotate(257.1429) translate(0,-16.291)" />
+        <use href="#sq-gold" transform="rotate(308.5714) translate(0,-16.291)" />
+      </g>
+    </g>
+  </g>
+  <use href="#gold-geometry" filter="url(#goldSmallSgear)" opacity="0.8" />
+  <use href="#gold-geometry" filter="url(#goldLargeSgear)" style="mix-blend-mode:multiply" />
+  </g>
+
+  <!-- Purple 7-square ring with glow -->
+  <g filter="url(#purpleGlow)" opacity="0.5">
+    <g transform="translate(215.19,202.91)">
+      <animateTransform attributeName="transform" attributeType="XML" type="rotate"
+        from="0 0 0" to="-360 0 0" dur="21s" repeatCount="indefinite" additive="sum" />
+      <g transform="rotate(240)">
+        <use href="#sq" transform="translate(0,-16.291)" />
+        <use href="#sq" transform="rotate(51.4286) translate(0,-16.291)" />
+        <use href="#sq" transform="rotate(102.8571) translate(0,-16.291)" />
+        <use href="#sq" transform="rotate(154.2857) translate(0,-16.291)" />
+        <use href="#sq" transform="rotate(205.7143) translate(0,-16.291)" />
+        <use href="#sq" transform="rotate(257.1429) translate(0,-16.291)" />
+        <use href="#sq" transform="rotate(308.5714) translate(0,-16.291)" />
+      </g>
+    </g>
+  </g>
+</svg>
